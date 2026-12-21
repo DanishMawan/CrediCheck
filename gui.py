@@ -20,6 +20,16 @@ from utils import (ensure_folders, generate_sample_data, load_applicants,
 COLUMNS = ("id", "income", "debt", "request", "dti", "decision")
 HEADINGS = ("ID", "Income", "Monthly debt", "Requested", "DTI %", "Decision")
 
+# For sorting: column name -> function that picks the value to sort by
+SORT_KEYS = {
+    "id": lambda a: a.applicant_id,
+    "income": lambda a: a.income,
+    "debt": lambda a: a.monthly_debt,
+    "request": lambda a: a.requested_payment,
+    "dti": lambda a: a.dti,
+    "decision": lambda a: a.decision,
+}
+
 
 def threshold_list():
     return [config.THRESHOLD + step for step in (-10, -5, 0, 5, 10)]
@@ -35,6 +45,8 @@ class App(tk.Tk):
         self.portfolio = load_applicants(config.DATA_FILE, config.THRESHOLD,
                                          config.GROUP_NUMBER, config.NUM_RECORDS)
         self.chart_image = None            # keep a reference or Tk drops the image
+        self.sort_column = None            # which column the table is sorted by
+        self.sort_descending = False
 
         tabs = ttk.Notebook(self)
         tabs.pack(fill="both", expand=True, padx=8, pady=8)
@@ -73,12 +85,18 @@ class App(tk.Tk):
         ttk.Entry(bar, textvariable=self.search_var, width=14).pack(side="left", padx=4)
         ttk.Button(bar, text="Search", command=self.search).pack(side="left")
         ttk.Button(bar, text="Show all", command=self.show_all).pack(side="left", padx=4)
+        ttk.Label(bar, text="Show:").pack(side="left", padx=(12, 2))
+        self.filter_var = tk.StringVar(value="All")
+        box = ttk.Combobox(bar, textvariable=self.filter_var, width=10, state="readonly",
+                           values=("All", "APPROVED", "REJECTED"))
+        box.pack(side="left")
+        box.bind("<<ComboboxSelected>>", lambda e: self.refresh_table())
         ttk.Button(bar, text="Reset to sample data", command=self.reset_data
                    ).pack(side="right")
 
         self.table = ttk.Treeview(tab, columns=COLUMNS, show="headings", height=12)
         for col, heading in zip(COLUMNS, HEADINGS):
-            self.table.heading(col, text=heading)
+            self.table.heading(col, text=heading, command=lambda c=col: self.sort_by(c))
             self.table.column(col, width=110, anchor="e" if col not in ("id", "decision") else "w")
         self.table.tag_configure("APPROVED", foreground="#2e8b57")
         self.table.tag_configure("REJECTED", foreground="#c0392b")
@@ -88,9 +106,20 @@ class App(tk.Tk):
         self.details = tk.Text(tab, height=7, state="disabled", bg="#f5f6f8")
         self.details.pack(fill="x", padx=6, pady=(0, 6))
 
+    def sort_by(self, column):
+        """Click a column heading: sort by it; click again to reverse."""
+        self.sort_descending = (column == self.sort_column) and not self.sort_descending
+        self.sort_column = column
+        self.refresh_table()
+
     def refresh_table(self, applications=None):
+        shown = list(self.portfolio.applications if applications is None else applications)
+        if self.filter_var.get() != "All":                       # filter
+            shown = [a for a in shown if a.decision == self.filter_var.get()]
+        if self.sort_column:                                     # sort
+            shown.sort(key=SORT_KEYS[self.sort_column], reverse=self.sort_descending)
         self.table.delete(*self.table.get_children())
-        for a in (self.portfolio.applications if applications is None else applications):
+        for a in shown:
             self.table.insert("", "end", iid=a.applicant_id, tags=(a.decision,), values=(
                 a.applicant_id, f"{a.income:,.2f}", f"{a.monthly_debt:,.2f}",
                 f"{a.requested_payment:,.2f}", f"{a.dti:.2f}", a.decision))
@@ -147,6 +176,7 @@ class App(tk.Tk):
 
     def show_all(self):
         self.search_var.set("")
+        self.filter_var.set("All")
         self.refresh_table()
 
     def reset_data(self):
