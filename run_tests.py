@@ -1,7 +1,7 @@
 """
 run_tests.py - runs the test cases and prints the test table (Appendix A).
 
-Run with:   python tests/run_tests.py
+Run with:   python run_tests.py
 Each test calls a real function from the project with chosen input, compares
 the ACTUAL result with the EXPECTED result and prints PASS or FAIL.
 """
@@ -10,7 +10,6 @@ import subprocess
 import sys
 import tempfile
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
 import config
 from models import InvalidInputError, LoanApplication, LoanPortfolio
 from utils import load_applicants, save_applicants, validate_amount, validate_id
@@ -115,7 +114,7 @@ record("Dataset has at least 30 records", "NUM_RECORDS", ">= 30",
 
 # ---- menu test (runs the whole program with typed input) ----
 menu_run = subprocess.run(
-    [sys.executable, os.path.join(config.BASE_DIR, "src", "main.py")], input="x\nabc\n7\n0\n", capture_output=True,
+    [sys.executable, "main.py"], input="x\nabc\n7\n0\n", capture_output=True,
     text=True, cwd=config.BASE_DIR)
 ok = ("Please type a number from 0 to 9." in menu_run.stdout
       and "Goodbye!" in menu_run.stdout and menu_run.returncode == 0)

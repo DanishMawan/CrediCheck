@@ -1,5 +1,5 @@
 """
-gui.py - Tkinter window for the same project. Run with:   python src/gui.py
+gui.py - Tkinter window for the same project. Run with:   python gui.py
 
 It reuses models.py, utils.py and analysis.py unchanged; only the input and
 output (windows instead of input()/print()) are new.

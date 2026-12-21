@@ -7,8 +7,8 @@ Members: <Name 1 / Reg. No.>   <Name 2 / Reg. No.>
 HOW TO RUN
 1. Install Python 3 plus the packages numpy and matplotlib
    (pip install numpy matplotlib).
-2. Open a terminal in the project root and type:   python src/main.py
-   Or, for the window (Tkinter) version:   python src/gui.py
+2. Open a terminal in the project folder and type:   python main.py
+   Or, for the window (Tkinter) version:   python gui.py
 3. On the first run the program creates the folders data/, charts/ and reports/
    and generates 40 sample applicants (random.seed(G)) in data/applicants.csv.
 
@@ -25,13 +25,13 @@ MENU GUIDE
  0  Exit
 
 FILES
- src/main.py       menu and program flow (entry point)
- src/config.py     group number, threshold, folder and file names
- src/models.py     classes: InvalidInputError, Applicant, LoanApplication, LoanPortfolio
- src/utils.py      validation, data generation, file saving/loading, printing
- src/analysis.py   NumPy statistics, Matplotlib charts, text report
- src/gui.py        Tkinter window version of the menu (python src/gui.py)
- tests/run_tests.py  runs the test table (python tests/run_tests.py)
+ main.py       menu and program flow (entry point)
+ config.py     group number, threshold, folder and file names
+ models.py     classes: InvalidInputError, Applicant, LoanApplication, LoanPortfolio
+ utils.py      validation, data generation, file saving/loading, printing
+ analysis.py   NumPy statistics, Matplotlib charts, text report
+ gui.py        Tkinter window version of the menu (python gui.py)
+ run_tests.py  runs the test table (python run_tests.py)
 
 RULES AND ASSUMPTIONS
  DTI % = (existing monthly debt + requested monthly payment) / monthly income x 100

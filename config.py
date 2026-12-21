@@ -20,7 +20,7 @@ NUM_RECORDS = 40
 
 # Folder paths. __file__ is "this file", so BASE_DIR is the project folder.
 # This makes the program work no matter where you start it from.
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 CHARTS_DIR = os.path.join(BASE_DIR, "charts")
 REPORTS_DIR = os.path.join(BASE_DIR, "reports")
