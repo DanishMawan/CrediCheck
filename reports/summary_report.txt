@@ -1,0 +1,139 @@
+LOAN ELIGIBILITY ASSESSMENT - SUMMARY REPORT
+(Fictional, educational screening only - not real lending)
+============================================================
+Threshold used : 31% debt-to-income
+Applicants     : 40
+Approved       : 14 (35.0%)
+Rejected       : 26
+
+DTI statistics (%)
+  Mean 35.93 | Median 37.26 | Std dev 13.31
+  Min 6.73 | Max 61.93
+  Correlation (income vs DTI): -0.006
+
+Average income by decision
+  APPROVED : 124,321.43
+  REJECTED : 117,211.54
+
+DETAILED DECISIONS
+------------------------------------------------------------
+A01    income   54,000.00 DTI  43.89%  REJECTED
+         - DTI 43.89% is above the 31% limit (over by 12.89 points).
+         - Highest monthly payment that would pass: 4,440.00.
+A02    income   36,000.00 DTI  25.28%  APPROVED
+         - DTI 25.28% is within the 31% limit.
+         - Room left under the limit: 5.72 percentage points.
+A03    income  135,000.00 DTI  31.48%  REJECTED
+         - DTI 31.48% is above the 31% limit (over by 0.48 points).
+         - Highest monthly payment that would pass: 16,350.00.
+A04    income   73,500.00 DTI   9.39%  APPROVED
+         - DTI 9.39% is within the 31% limit.
+         - Room left under the limit: 21.61 percentage points.
+A05    income  119,500.00 DTI  37.57%  REJECTED
+         - DTI 37.57% is above the 31% limit (over by 6.57 points).
+         - Highest monthly payment that would pass: 16,345.00.
+A06    income   20,500.00 DTI  38.05%  REJECTED
+         - DTI 38.05% is above the 31% limit (over by 7.05 points).
+         - Highest monthly payment that would pass: 655.00.
+A07    income   78,500.00 DTI  30.70%  APPROVED
+         - DTI 30.70% is within the 31% limit.
+         - Room left under the limit: 0.30 percentage points.
+A08    income  101,000.00 DTI   6.73%  APPROVED
+         - DTI 6.73% is within the 31% limit.
+         - Room left under the limit: 24.27 percentage points.
+A09    income  158,500.00 DTI  23.03%  APPROVED
+         - DTI 23.03% is within the 31% limit.
+         - Room left under the limit: 7.97 percentage points.
+A10    income  195,500.00 DTI  22.10%  APPROVED
+         - DTI 22.10% is within the 31% limit.
+         - Room left under the limit: 8.90 percentage points.
+A11    income   27,000.00 DTI  41.48%  REJECTED
+         - DTI 41.48% is above the 31% limit (over by 10.48 points).
+         - Highest monthly payment that would pass: 2,670.00.
+A12    income  146,500.00 DTI  34.06%  REJECTED
+         - DTI 34.06% is above the 31% limit (over by 3.06 points).
+         - Highest monthly payment that would pass: 13,015.00.
+A13    income  193,000.00 DTI  22.95%  APPROVED
+         - DTI 22.95% is within the 31% limit.
+         - Room left under the limit: 8.05 percentage points.
+A14    income   94,000.00 DTI  50.32%  REJECTED
+         - DTI 50.32% is above the 31% limit (over by 19.32 points).
+         - Existing debt alone is already 37.02% of income.
+A15    income  162,000.00 DTI  43.89%  REJECTED
+         - DTI 43.89% is above the 31% limit (over by 12.89 points).
+         - Existing debt alone is already 36.91% of income.
+A16    income  181,000.00 DTI  61.93%  REJECTED
+         - DTI 61.93% is above the 31% limit (over by 30.93 points).
+         - Existing debt alone is already 39.72% of income.
+A17    income   50,500.00 DTI  52.67%  REJECTED
+         - DTI 52.67% is above the 31% limit (over by 21.67 points).
+         - Highest monthly payment that would pass: 655.00.
+A18    income  148,000.00 DTI  50.88%  REJECTED
+         - DTI 50.88% is above the 31% limit (over by 19.88 points).
+         - Existing debt alone is already 37.43% of income.
+A19    income  191,500.00 DTI  18.28%  APPROVED
+         - DTI 18.28% is within the 31% limit.
+         - Room left under the limit: 12.72 percentage points.
+A20    income  147,500.00 DTI  48.95%  REJECTED
+         - DTI 48.95% is above the 31% limit (over by 17.95 points).
+         - Existing debt alone is already 33.83% of income.
+A21    income  170,500.00 DTI  48.74%  REJECTED
+         - DTI 48.74% is above the 31% limit (over by 17.74 points).
+         - Existing debt alone is already 34.13% of income.
+A22    income  123,000.00 DTI  25.04%  APPROVED
+         - DTI 25.04% is within the 31% limit.
+         - Room left under the limit: 5.96 percentage points.
+A23    income  160,000.00 DTI  55.81%  REJECTED
+         - DTI 55.81% is above the 31% limit (over by 24.81 points).
+         - Existing debt alone is already 35.31% of income.
+A24    income  115,500.00 DTI  21.73%  APPROVED
+         - DTI 21.73% is within the 31% limit.
+         - Room left under the limit: 9.27 percentage points.
+A25    income   47,500.00 DTI  46.53%  REJECTED
+         - DTI 46.53% is above the 31% limit (over by 15.53 points).
+         - Existing debt alone is already 31.16% of income.
+A26    income  120,500.00 DTI  34.52%  REJECTED
+         - DTI 34.52% is above the 31% limit (over by 3.52 points).
+         - Highest monthly payment that would pass: 19,455.00.
+A27    income  140,000.00 DTI  20.79%  APPROVED
+         - DTI 20.79% is within the 31% limit.
+         - Room left under the limit: 10.21 percentage points.
+A28    income  177,000.00 DTI  36.61%  REJECTED
+         - DTI 36.61% is above the 31% limit (over by 5.61 points).
+         - Highest monthly payment that would pass: 12,870.00.
+A29    income   63,500.00 DTI  16.38%  APPROVED
+         - DTI 16.38% is within the 31% limit.
+         - Room left under the limit: 14.62 percentage points.
+A30    income   23,000.00 DTI  46.52%  REJECTED
+         - DTI 46.52% is above the 31% limit (over by 15.52 points).
+         - Highest monthly payment that would pass: 30.00.
+A31    income  160,000.00 DTI  24.56%  APPROVED
+         - DTI 24.56% is within the 31% limit.
+         - Room left under the limit: 6.44 percentage points.
+A32    income  167,500.00 DTI  37.37%  REJECTED
+         - DTI 37.37% is above the 31% limit (over by 6.37 points).
+         - Highest monthly payment that would pass: 28,225.00.
+A33    income  188,500.00 DTI  46.05%  REJECTED
+         - DTI 46.05% is above the 31% limit (over by 15.05 points).
+         - Highest monthly payment that would pass: 17,135.00.
+A34    income   21,000.00 DTI  37.14%  REJECTED
+         - DTI 37.14% is above the 31% limit (over by 6.14 points).
+         - Highest monthly payment that would pass: 3,310.00.
+A35    income  151,000.00 DTI  47.75%  REJECTED
+         - DTI 47.75% is above the 31% limit (over by 16.75 points).
+         - Existing debt alone is already 32.38% of income.
+A36    income  163,500.00 DTI  32.17%  REJECTED
+         - DTI 32.17% is above the 31% limit (over by 1.17 points).
+         - Highest monthly payment that would pass: 37,285.00.
+A37    income  143,000.00 DTI  51.26%  REJECTED
+         - DTI 51.26% is above the 31% limit (over by 20.26 points).
+         - Existing debt alone is already 34.83% of income.
+A38    income   71,000.00 DTI  50.85%  REJECTED
+         - DTI 50.85% is above the 31% limit (over by 19.85 points).
+         - Existing debt alone is already 37.61% of income.
+A39    income  111,000.00 DTI  21.62%  APPROVED
+         - DTI 21.62% is within the 31% limit.
+         - Room left under the limit: 9.38 percentage points.
+A40    income  158,000.00 DTI  42.22%  REJECTED
+         - DTI 42.22% is above the 31% limit (over by 11.22 points).
+         - Highest monthly payment that would pass: 9,580.00.
